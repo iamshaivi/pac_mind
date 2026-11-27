@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}PAC-MIND — The Maze Has Two Sides{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>PAC-MIND</h1>
+  <p class="tagline">“The maze has two sides. Choose yours.”</p>
+  <div class="ghost-parade">
+    <span class="ghost-dot" style="background:#ff3b4e; color:#ff3b4e;" title="Hunter"></span>
+    <span class="ghost-dot" style="background:#ff91c8; color:#ff91c8;" title="Strategist"></span>
+    <span class="ghost-dot" style="background:#38d9ff; color:#38d9ff;" title="Trickster"></span>
+    <span class="ghost-dot" style="background:#ffa834; color:#ffa834;" title="Guardian"></span>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-gold" onclick="launchDesktopGame('classic')">Play Classic (Pac-Man)</button>
+    <button class="btn btn-pink" onclick="launchDesktopGame('ghost', 'hunter')">Ghost Mode (Hunt AI Pac-Man)</button>
+    <button class="btn btn-cyan" onclick="launchDesktopGame('quick')">Quick Arcade</button>
+    <button class="btn btn-outline" onclick="launchDesktopGame(null)">Open Desktop Menu</button>
+  </div>
+  <div id="launch-status" class="toast"></div>
+</section>
+
+<section class="grid-3">
+  <div class="card">
+    <h2 style="color:var(--gold);">1. Play Classic</h2>
+    <p style="color:var(--muted);">
+      Navigate the classic 28×31 labyrinth, collect pellets &amp; power-ups, outsmart 4 distinct ghost personalities, and climb levels against the real-time timer.
+    </p>
+  </div>
+  <div class="card">
+    <h2 style="color:var(--pink);">2. Ghost Mode + Ollama AI</h2>
+    <p style="color:var(--muted);">
+      Reverse the chase! Pick Hunter, Strategist, Trickster, or Guardian to hunt an AI-driven Pac-Man while Ollama generates live personality-based reactions.
+    </p>
+  </div>
+  <div class="card">
+    <h2 style="color:var(--cyan);">3. Profile &amp; Leaderboards</h2>
+    <p style="color:var(--muted);">
+      Every match is saved to SQLite. Track Chart.js score progress, unlock achievements, switch visual themes, and compete on Weekly &amp; Monthly leaderboards.
+    </p>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:2rem;">
+  <h2 style="margin-bottom:1rem;">Ghost Personalities</h2>
+  <div class="grid-4" style="margin-bottom:0;">
+    {% for key in ghost_order %}
+      {% set g = ghost_personalities[key] %}
+      <div class="card" style="border-color: rgb({{ g.color[0] }}, {{ g.color[1] }}, {{ g.color[2] }});">
+        <h3 style="color: rgb({{ g.color[0] }}, {{ g.color[1] }}, {{ g.color[2] }});">{{ g.name }}</h3>
+        <p style="font-size:0.86rem; color:var(--gold); margin-bottom:0.4rem;">{{ g.title }}</p>
+        <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0.8rem;">{{ g.description }}</p>
+        <button class="btn btn-outline" style="padding:0.45rem 0.85rem; font-size:0.85rem;" onclick="launchDesktopGame('ghost', '{{ key }}')">
+          Play as {{ g.name }}
+        </button>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem;">
+    <h2>Top Arcade Scores</h2>
+    <a href="{{ url_for('leaderboard') }}" class="btn btn-outline" style="padding:0.45rem 0.9rem;">Full Leaderboard</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Mode</th>
+          <th>Score</th>
+          <th>Level</th>
+          <th>Survival</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in top_scores %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row.player_name }}</td>
+            <td><span class="badge badge-mode">{{ mode_labels.get(row.mode, row.mode) }}</span></td>
+            <td style="color:var(--gold); font-weight:700;">{{ row.score }}</td>
+            <td>{{ row.level_reached }}</td>
+            <td>{{ row.survival_seconds|int }}s</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" style="color:var(--muted);">No matches played yet. Launch the game to set the first high score!</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

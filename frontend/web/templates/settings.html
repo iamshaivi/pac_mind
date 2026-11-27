@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Themes &amp; Settings — PAC-MIND{% endblock %}
+
+{% block content %}
+<div class="card form-card" style="max-width:560px;">
+  <h1 style="color:var(--gold); margin-bottom:0.4rem;">Themes &amp; AI Settings</h1>
+  <p style="color:var(--muted); margin-bottom:1.4rem;">Preferences sync automatically with the PAC-MIND Pygame desktop client.</p>
+  <form method="post">
+    <div class="form-group">
+      <label for="display_name">Display Name</label>
+      <input id="display_name" name="display_name" type="text" value="{{ current_user.display_name }}" required />
+    </div>
+    <div class="form-group">
+      <label for="preferred_theme">Visual Theme</label>
+      <select id="preferred_theme" name="preferred_theme">
+        {% for key, t in themes.items() %}
+          <option value="{{ key }}" {{ 'selected' if current_user.preferred_theme == key else '' }}>{{ t.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="ollama_model">Ollama Model Name</label>
+      <input id="ollama_model" name="ollama_model" type="text" value="{{ current_user.ollama_model }}" />
+    </div>
+    <div class="form-group" style="display:flex; align-items:center; gap:0.6rem;">
+      <input id="ollama_enabled" name="ollama_enabled" type="checkbox" style="width:auto;" {{ 'checked' if current_user.ollama_enabled else '' }} />
+      <label for="ollama_enabled" style="margin:0;">Enable Ollama AI Ghost Dialogue</label>
+    </div>
+    <div class="form-group" style="display:flex; align-items:center; gap:0.6rem;">
+      <input id="sound_enabled" name="sound_enabled" type="checkbox" style="width:auto;" {{ 'checked' if current_user.sound_enabled else '' }} />
+      <label for="sound_enabled" style="margin:0;">Enable Arcade Sound Effects</label>
+    </div>
+    <button type="submit" class="btn btn-gold" style="width:100%;">Save Settings</button>
+  </form>
+</div>
+{% endblock %}

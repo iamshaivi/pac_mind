@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register — PAC-MIND{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+  <h1 style="margin-bottom:0.4rem; color:var(--cyan);">Create Account</h1>
+  <p style="color:var(--muted); margin-bottom:1.4rem;">Save your scores, unlock achievements, and compete on global leaderboards.</p>
+  <form method="post">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" minlength="3" required autofocus />
+    </div>
+    <div class="form-group">
+      <label for="display_name">Display Name</label>
+      <input id="display_name" name="display_name" type="text" placeholder="Optional arcade alias" />
+    </div>
+    <div class="form-group">
+      <label for="email">Email (optional)</label>
+      <input id="email" name="email" type="email" />
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" minlength="4" required />
+    </div>
+    <button type="submit" class="btn btn-cyan" style="width:100%;">Register &amp; Play</button>
+  </form>
+  <p style="margin-top:1.1rem; color:var(--muted); text-align:center;">
+    Already registered? <a href="{{ url_for('login') }}" style="color:var(--gold);">Sign in</a>
+  </p>
+</div>
+{% endblock %}

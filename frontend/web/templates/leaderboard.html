@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — PAC-MIND{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:1.5rem;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <h1 style="color:var(--gold);">Global Leaderboard</h1>
+      <p style="color:var(--muted);">Filter top runs by Weekly, Monthly, or All-Time and Game Mode.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn {{ 'btn-gold' if timeframe == 'all' else 'btn-outline' }}" href="{{ url_for('leaderboard', timeframe='all', mode=mode) }}">All-Time</a>
+      <a class="btn {{ 'btn-gold' if timeframe == 'monthly' else 'btn-outline' }}" href="{{ url_for('leaderboard', timeframe='monthly', mode=mode) }}">Monthly</a>
+      <a class="btn {{ 'btn-gold' if timeframe == 'weekly' else 'btn-outline' }}" href="{{ url_for('leaderboard', timeframe='weekly', mode=mode) }}">Weekly</a>
+    </div>
+  </div>
+
+  <div class="btn-row" style="justify-content:flex-start; margin-top:1rem;">
+    <a class="btn {{ 'btn-cyan' if mode == 'all' else 'btn-outline' }}" href="{{ url_for('leaderboard', timeframe=timeframe, mode='all') }}">All Modes</a>
+    <a class="btn {{ 'btn-cyan' if mode == 'classic' else 'btn-outline' }}" href="{{ url_for('leaderboard', timeframe=timeframe, mode='classic') }}">Play Classic</a>
+    <a class="btn {{ 'btn-cyan' if mode == 'ghost' else 'btn-outline' }}" href="{{ url_for('leaderboard', timeframe=timeframe, mode='ghost') }}">Ghost Mode</a>
+    <a class="btn {{ 'btn-cyan' if mode == 'quick' else 'btn-outline' }}" href="{{ url_for('leaderboard', timeframe=timeframe, mode='quick') }}">Quick Arcade</a>
+  </div>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Mode</th>
+        <th>Ghost</th>
+        <th>Score</th>
+        <th>Level</th>
+        <th>Survival</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td style="font-weight:800; color:{{ '#ffc238' if loop.index == 1 else 'inherit' }};">#{{ loop.index }}</td>
+          <td>{{ row.player_name }}</td>
+          <td><span class="badge badge-mode">{{ mode_labels.get(row.mode, row.mode) }}</span></td>
+          <td>{{ row.ghost_personality|title if row.ghost_personality else '—' }}</td>
+          <td style="color:var(--gold); font-weight:700;">{{ row.score }}</td>
+          <td>{{ row.level_reached }}</td>
+          <td>{{ row.survival_seconds|int }}s</td>
+          <td style="color:var(--muted);">{{ row.played_at }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" style="color:var(--muted);">No matches found for this filter yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

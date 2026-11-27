@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Match History — PAC-MIND{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:1.5rem;">
+  <h1 style="color:var(--cyan);">Match History</h1>
+  <p style="color:var(--muted);">Every run recorded for {{ current_user.display_name }}.</p>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Mode</th>
+        <th>Ghost</th>
+        <th>Score</th>
+        <th>Level</th>
+        <th>Survival</th>
+        <th>Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in matches %}
+        <tr>
+          <td style="color:var(--muted);">{{ m.played_at }}</td>
+          <td><span class="badge badge-mode">{{ mode_labels.get(m.mode, m.mode) }}</span></td>
+          <td>{{ m.ghost_personality|title if m.ghost_personality else '—' }}</td>
+          <td style="color:var(--gold); font-weight:700;">{{ m.score }}</td>
+          <td>{{ m.level_reached }}</td>
+          <td>{{ m.survival_seconds|int }}s</td>
+          <td>
+            <span class="badge {{ 'badge-win' if m.outcome == 'win' else 'badge-loss' }}">{{ m.outcome|upper }}</span>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" style="color:var(--muted);">No match history yet. Jump into a game!</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

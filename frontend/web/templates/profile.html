@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Profile — PAC-MIND{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+  <div>
+    <h1 style="color:var(--gold);">{{ current_user.display_name }}</h1>
+    <p style="color:var(--muted);">@{{ current_user.username }} • Joined {{ current_user.created_at }}</p>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-gold" onclick="launchDesktopGame('classic')">Play Classic</button>
+    <button class="btn btn-pink" onclick="launchDesktopGame('ghost', 'hunter')">Ghost Mode</button>
+    <a href="{{ url_for('settings') }}" class="btn btn-outline">Themes &amp; AI Settings</a>
+  </div>
+</div>
+<div id="launch-status" class="toast"></div>
+
+<div class="grid-4">
+  <div class="card">
+    <div class="stat-label">High Score</div>
+    <div class="stat-value">{{ stats.high_score }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Matches Played</div>
+    <div class="stat-value">{{ stats.total_matches }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Win Rate</div>
+    <div class="stat-value">{{ stats.win_rate }}%</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Achievements</div>
+    <div class="stat-value">{{ stats.achievements_unlocked }} / {{ stats.achievements_total }}</div>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="card">
+    <h3>Score Progress (Recent Matches)</h3>
+    <canvas id="scoreProgressChart" height="160"></canvas>
+  </div>
+  <div class="card">
+    <h3>Game Mode Breakdown</h3>
+    <canvas id="modeBreakdownChart" height="160"></canvas>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  initProfileCharts({{ stats | tojson }});
+</script>
+{% endblock %}
